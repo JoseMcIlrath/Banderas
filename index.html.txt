@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coordenadas → País → Bandera</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Coordenadas → Bandera</h1>
+    <p class="sub">
+      Escribe <strong>latitud</strong> y <strong>longitud</strong> (enteros) y te digo el país y su bandera.
+    </p>
+
+    <form id="form">
+      <label>
+        Latitud (−90 a 90)
+        <input id="lat" type="number" inputmode="numeric" step="1" min="-90" max="90" placeholder="40" required />
+      </label>
+
+      <label>
+        Longitud (−180 a 180)
+        <input id="lon" type="number" inputmode="numeric" step="1" min="-180" max="180" placeholder="-3" required />
+      </label>
+
+      <div class="row">
+        <button id="btn" type="submit">Mostrar bandera</button>
+        <button id="rnd" type="button" class="ghost" title="Pone un ejemplo rápido">Ejemplo</button>
+      </div>
+    </form>
+
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <section id="result" class="result" hidden>
+      <div class="country">
+        <div>
+          <div class="kicker">País</div>
+          <div id="countryName" class="countryName">—</div>
+          <div id="countryMeta" class="countryMeta">—</div>
+        </div>
+        <img id="flag" class="flag" alt="Bandera" />
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>
+        Datos de país por Geoapify (reverse geocoding) y bandera por REST Countries.
+      </small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
